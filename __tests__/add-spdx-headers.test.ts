@@ -13,10 +13,12 @@ const core = vi.hoisted(() => ({
 
 vi.mock('@actions/core', () => core)
 
-// Isolate from the user's git config (e.g. commit signing).
+// Isolate from the user's git config (e.g. commit signing). Git understands
+// '/dev/null' on every platform, whereas Git for Windows rejects os.devNull
+// ('\\.\nul').
 const gitEnv = {
   ...process.env,
-  GIT_CONFIG_GLOBAL: os.devNull,
+  GIT_CONFIG_GLOBAL: '/dev/null',
   GIT_CONFIG_NOSYSTEM: '1'
 }
 
